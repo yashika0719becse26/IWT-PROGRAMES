@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Demo - Inline, Internal and External</title>
+  <!-- EXTERNAL CSS: linked from a separate file -->
+  <link rel="stylesheet" href="style.css">
+  <!-- INTERNAL CSS: written inside the <style> tag in the head -->
+  <style>
+    /* Element selector */
+    h2 {
+      color: #1a237e;
+      font-family: Georgia, serif;
+      border-bottom: 3px solid #ff9800;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+    /* Class selector */
+    .card {
+      background-color: #e8eaf6;
+      border: 2px solid #1a237e;
+      border-radius: 8px;
+      padding: 10px;
+    }
+    /* ID selector */
+    #internal-note {
+      background-color: #fff3cd;
+      color: #5d4037;
+      padding: 10px;
+      font-size: 16px;
+    }
+    /* Descendant selector */
+    .card p { line-height: 1.5; }
+    /* Pseudo-class */
+    .btn:hover { background-color: #d84315; color: yellow; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CSS Styling Demo Page</h1>
+    <p class="subtitle">Inline, Internal &amp; External CSS | Selectors | Colors | Units | Typography</p>
+  </header>
+  <nav>
+    <a href="#types">CSS Types</a>
+    <a href="#selectors">Selectors</a>
+    <a href="#colors">Colors</a>
+    <a href="#units">Units</a>
+    <a href="#typo">Typography</a>
+    <a href="#text">Text Styling</a>
+  </nav>
+  <main>
+    <section id="types" class="wide">
+      <h2>1. Three Ways to Add CSS</h2>
+      <div class="two-col">
+        <div>
+          <!-- INLINE CSS: style attribute directly on the tag -->
+          <p style="color: white; background-color: crimson; padding: 10px; font-size: 16px; border-radius: 6px;">
+            <b>Inline CSS:</b> Styled using the <code>style</code> attribute directly on the tag.
+          </p>
+          <p id="internal-note">
+            <b>Internal CSS:</b> Styled using the <code>&lt;style&gt;</code> tag inside the <code>&lt;head&gt;</code>.
+          </p>
+          <p class="external-note">
+            <b>External CSS:</b> Styled by a separate <code>style.css</code> file linked with <code>&lt;link&gt;</code>.
+          </p>
+        </div>
+        <table>
+          <tr><th>Type</th><th>Where written</th><th>Best used for</th></tr>
+          <tr><td>Inline</td><td>style="..." attribute</td><td>One single element</td></tr>
+          <tr><td>Internal</td><td>&lt;style&gt; in head</td><td>One single page</td></tr>
+          <tr><td>External</td><td>separate .css file</td><td>Whole website</td></tr>
+        </table>
+      </div>
+    </section>
+    <section id="selectors" class="wide">
+      <h2>2. CSS Selectors</h2>
+      <div class="grid4">
+        <div class="card">
+          <h3>Element Selector</h3>
+          <p>Targets all tags of one kind, e.g. <code>p { }</code> or <code>h2 { }</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Class Selector</h3>
+          <p>Starts with a dot. <code>.card { }</code> can be reused on many elements.</p>
+        </div>
+        <div class="card">
+          <h3>ID Selector</h3>
+          <p>Starts with #. <code>#intro { }</code> is used for one unique element.</p>
+        </div>
+        <div class="card">
+          <h3>Group &amp; Universal</h3>
+          <p><code>h1, h2 { }</code> styles many at once. <code>* { }</code> styles everything.</p>
+        </div>
+      </div>
+      <p class="center-line"><a class="btn" href="#selectors">Hover over me (pseudo-class :hover)</a></p>
+    </section>
+    <section id="colors" class="wide">
+      <h2>3. Colors</h2>
+      <div class="grid6">
+        <div class="swatch" style="background-color: red;">Name<br>red</div>
+        <div class="swatch" style="background-color: #00897b;">HEX<br>#00897b</div>
+        <div class="swatch" style="background-color: rgb(103, 58, 183);">RGB<br>rgb(103,58,183)</div>
+        <div class="swatch" style="background-color: hsl(35, 100%, 50%); color: black;">HSL<br>hsl(35,100%,50%)</div>
+        <div class="swatch" style="background-color: rgba(233, 30, 99, 0.5);">RGBA<br>50% opacity</div>
+        <div class="swatch" style="background: linear-gradient(to right, #1a237e, #ff9800);">Gradient<br>2 colors</div>
+      </div>
+    </section>
+    <section id="units">
+      <h2>4. CSS Units</h2>
+      <div class="track"><div class="grid g3">
+        <div class="cell"><div class="unit px">Width: 300px (pixels - fixed size)</div></div>
+        <div class="cell"><div class="unit percent">Width: 60% (relative to parent)</div></div>
+        <div class="cell"><div class="unit em">Font: 1.4em (relative to parent font)</div></div>
+        <div class="cell"><div class="unit rem">Font: 1.2rem (relative to root font)</div></div>
+      </div></div>
+    </section>
+    <section id="typo">
+      <h2>5. Typography</h2>
+      <div class="grid g2">
+      <p class="t1">Arial, sans-serif | 20px | normal</p>
+      <p class="t2">Georgia, serif | 22px | italic</p>
+      <p class="t3">Courier New, monospace | 18px | bold</p>
+      <p class="t4">small-caps | letter-spacing | word-spacing</p>
+      </div>
+    </section>
+    <section id="text" class="wide">
+      <h2>6. Basic Text Styling</h2>
+      <div class="grid4">
+        <p class="left"><b>left:</b> text sits on the left side of the box.</p>
+        <p class="center"><b>center:</b> text is in the middle of the box.</p>
+        <p class="right"><b>right:</b> text sits on the right side of the box.</p>
+        <p class="justify"><b>justify:</b> text stretches so both edges look neat and even.</p>
+      </div>
+      <p class="deco">
+        <span class="underline">underline</span>
+        <span class="overline">overline</span>
+        <span class="strike">line-through</span>
+        <span class="upper">uppercase</span>
+        <span class="capital">capitalize every word</span>
+        <span class="shadow">text-shadow</span>
+      </p>
+    </section>
+  </main>
+  <footer>
+    <p>Made by a 1st Year CSE Student | HTML + CSS Practical</p>
+  </footer>
+</body>
+</html>
